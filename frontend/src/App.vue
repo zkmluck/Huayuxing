@@ -421,7 +421,7 @@ onBeforeUnmount(() => {
             <span>{{ headerDate }}</span>
           </div>
         </div>
-        <section class="header-weather" :class="{ 'is-loading': weatherBusy }" aria-label="城市天气">
+        <section class="header-weather weather-card-ui" :class="{ 'is-loading': weatherBusy }" aria-label="城市天气">
           <span class="header-weather-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none">
               <template v-if="weather.kind === 'sun'">
