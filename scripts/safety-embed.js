@@ -45,7 +45,14 @@
     const panel = document.createElement('section');
     panel.className = 'mengsu-role-panel';
     panel.setAttribute('aria-labelledby', 'mengsu-role-title');
-    panel.innerHTML = `<div class="mengsu-role-copy"><p class="mengsu-role-eyebrow">YOUR HEALTH PROFILE</p><h2 id="mengsu-role-title">健康档案 · 角色形象</h2><p>${profileGender ? '已根据个人档案中的性别显示对应人物。' : '选择一个角色，作为健康总览中的陪伴形象。填写个人档案性别后会自动按档案显示。'}</p><div class="mengsu-role-switch" role="group" aria-label="选择角色"><button type="button" data-gender="男" class="${gender === '男' ? 'selected' : ''}" ${profileGender ? 'aria-disabled="true"' : ''}>男</button><button type="button" data-gender="女" class="${gender === '女' ? 'selected' : ''}" ${profileGender ? 'aria-disabled="true"' : ''}>女</button></div></div><div class="mengsu-role-figure"><img src="/avatars/health-avatar-${gender === '女' ? 'female' : 'male'}-clean.webp" alt="${gender === '女' ? '女性' : '男性'}健康档案形象" /><span>${profileGender ? '个人档案已设定' : '当前角色'}</span></div>`;
+    panel.classList.add('is-companion');
+    panel.innerHTML = `<header class="cx-intro"><small>花屿星　/　健康陪伴</small><h2 id="mengsu-role-title">Hi，今天过得好吗？</h2><p>我会一直在这里陪着你。</p></header>
+      <img class="cx-avatar" src="/avatars/health-avatar-${gender === '女' ? 'female' : 'male'}-clean.webp" alt="${gender}生陪伴形象">
+      <a class="cx-space" href="#profile">我的空间 ↗</a>
+      <div class="cx-left"><a href="#challenges"><small>每日习惯</small><strong>健康打卡</strong></a><a href="#sleep"><small>夜间记录</small><strong>睡眠手记</strong></a></div>
+      <nav class="cx-right" aria-label="健康快捷入口"><a href="#exercise">日常锻炼 ↗</a><a href="#diet">饮食健康 ↗</a><a href="#vision">视力记录 ↗</a></nav>
+      <p class="cx-bubble">今天也给自己一点时间，<br>一起出去走走吗？</p>
+      ${profileGender ? '<a class="cx-switch" href="#profile">形象随档案 · 查看 ↗</a>' : `<button class="cx-switch" type="button" data-gender="${gender === '男' ? '女' : '男'}">⇄　切换形象</button>`}`;
     panel.querySelectorAll('[data-gender]').forEach(button => button.addEventListener('click', () => {
       if (profileGender) return;
       manualGender = button.dataset.gender;

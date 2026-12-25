@@ -81,7 +81,7 @@ export async function openAiSetup(from) {
  * 每个会话只拦一次，避免用户想先浏览时被反复弹回来。
  */
 export async function redirectToSetupIfNeeded(to) {
-  if (!to.meta?.healthPage || to.path === SETUP_PATH || (to.path === '/dream/tree-hole' || to.path === '/dream/night-talk')) return true
+  if (!to.meta?.healthPage || [SETUP_PATH, '/dream/tree-hole', '/dream/night-talk', '/dream/playground'].includes(to.path.replace(/\/+$/, ''))) return true
   if (setupPrompted()) return true
   const status = await aiStatus()
   if (status.configured) return true

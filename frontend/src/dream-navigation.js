@@ -21,6 +21,7 @@ export const dreamNavigation = [
     entry('梦境总览', '/dream', '昼夜信号在此相遇，看看白天的分身，和夜里的意识如何相互回响。', 'moon'),
     entry('梦库', '/dream/library', '把旧日梦境一一珍藏，让每一束微光都有归处。', 'book', 'library'),
     entry('漂流瓶', '/dreams', '把心事交给星海，让温柔在此靠岸。', 'bottle', 'bottle'),
+    entry('梦境游乐园', '/dream/playground', '打开 Dream Night Park，探索万圣夜与童话夜。', 'planet', 'playground'),
   ] },
   { label: '梦境创作', items: [
     entry('梦境创作社区', '/dream/studio', '创作梦境画面、故事与海报，留下愿意分享的片段。', 'art', 'studio'),

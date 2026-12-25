@@ -76,6 +76,7 @@ for (const item of dreamNavigation.flatMap(group => group.items)) {
   }
   if (item.path !== '/dream') {
     const surfaces = {
+      playground: () => import('./views/DreamPlayground.vue'),
       bottle: () => import('./views/DreamBottleView.vue'),
       library: () => import('./views/DreamLibraryView.vue'),
       studio: () => import('./views/DreamCreativeCommunityView.vue'),

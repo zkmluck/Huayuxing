@@ -200,7 +200,18 @@
     .chapter-star #dreamLink { bottom:17%; }
     .chapter-star .mengsu-caption { bottom:11%; max-width:260px; font-size:11px; }
   }
-  @media(max-height:600px) { .chapter-star .mengsu-copy { top:20%; left:6%; width:30%; text-align:left; }.chapter-star #dreamLink { left:6%; bottom:24%; transform:none; }.chapter-star .mengsu-caption { display:none; } }
+  /* Star entrance: a tilted luminous disk behind the existing moving stars. */
+  html.chapter-star:not(.health-background) #stage { isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 55% 50%,#30385f 0%,#192651 46%,#0a102c 82%,#090c22); }
+  html.chapter-star:not(.health-background) #stage::before { content:''; pointer-events:none; position:absolute; inset:-15%; transform:rotate(-11deg); background:radial-gradient(circle at 55% 50%,#fff 0 .35%,#ffefdf .6%,#deccf3 1%,#ada5e27d 3%,transparent 10%),radial-gradient(ellipse at 58% 55%,transparent 18%,#a89be84d 25%,transparent 34%),radial-gradient(ellipse at 48% 44%,transparent 22%,#668ace52 33%,transparent 45%),radial-gradient(ellipse at 52% 50%,transparent 40%,#7363b342 51%,transparent 60%); }
+  html.chapter-star:not(.health-background) #starGalaxy { mix-blend-mode:screen; }
+  .chapter-star .mengsu-copy { top:14.5%; left:5%; width:90%; text-align:center; }
+  .chapter-star .mengsu-copy h1 { font-size:clamp(22px,2.1vw,36px); line-height:1.4; font-weight:400; letter-spacing:.035em; }
+  .chapter-star .mengsu-copy p { margin-top:1.5vh; font-size:clamp(10px,.85vw,14px); }
+  .chapter-star #dreamLink { left:50%; bottom:10.5%; transform:translateX(-50%); font-size:clamp(11px,.95vw,16px); }
+  .chapter-star .mengsu-caption { display:block; bottom:5.2%; font-size:clamp(10px,.8vw,13px); }
+  .chapter-star .mengsu-chapters button[aria-pressed=true] { border:1px solid #d8def2; background:#c4d4ff20; box-shadow:inset 0 0 0 3px #161d40; }
+  @media(min-width:721px){ .chapter-star .mengsu-header { top:1vh; } .chapter-star .mengsu-brand span,.chapter-star .mengsu-site-name { font-size:clamp(17px,1.65vw,28px); } .chapter-star .mengsu-chapters { gap:.35vw; } .chapter-star .mengsu-chapters button { font-size:clamp(11px,.9vw,15px); } .chapter-star #motionToggle { bottom:1.5vh; } .chapter-star #hint { bottom:calc(1.5vh + 9px); } }
+  @media(max-width:720px){ .chapter-star .mengsu-copy { top:max(23%,124px); } .chapter-star .mengsu-caption { bottom:9%; } .chapter-star #dreamLink { bottom:15%; } }
 
 </style>
 </head>
