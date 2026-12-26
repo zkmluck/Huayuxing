@@ -6,19 +6,23 @@ const passwordInput = document.querySelector('#password');
 const formError = document.querySelector('#formError');
 const submitButton = document.querySelector('#submitButton');
 const toast = document.querySelector('#toast');
-const adminMode = new URLSearchParams(location.search).get('mode') === 'admin';
+const loginParams=new URLSearchParams(location.search);
+const adminMode = loginParams.get('mode') === 'admin';
+const adminWorkspace=['safety','dream','psychology'].includes(loginParams.get('workspace'))?loginParams.get('workspace'):'safety';
 if(adminMode){
- document.body.classList.add('admin-mode');
- document.title='管理员登录｜安康盾';
- document.querySelector('.welcome').textContent='安全健康管理中心';
- document.querySelector('.hero-copy h1').innerHTML='面向管理团队的<br><em>健康安全工作台</em>';
- document.querySelector('.hero-copy > p').textContent='集中查看用户健康记录与挑战进展，发现需要关注的整体趋势。';
- document.querySelectorAll('.trust-row span').forEach((item,index)=>{item.querySelector('b').textContent=['分权','汇总','审计'][index];item.querySelector('small').textContent=['账号角色隔离','跨用户统计','记录来源可追溯'][index]});
+ document.body.classList.add('admin-mode','workspace-'+adminWorkspace);
+ document.querySelectorAll('.brand > span:last-child').forEach(el=>el.textContent='花屿星');
+ document.querySelector('.brand-panel')?.setAttribute('aria-label','花屿星管理员入口');
+ document.title='花屿星管理员登录';
+ document.querySelector('.welcome').textContent='花屿星管理中心';
+ document.querySelector('.hero-copy h1').innerHTML='面向管理团队的<br><em>花屿星管理后台</em>';
+ document.querySelector('.hero-copy > p').textContent='查看用户账号的最近登录情况，以及社区公开发布的内容。';
+ document.querySelectorAll('.trust-row span').forEach((item,index)=>{item.querySelector('b').textContent=['账号','社区','权限隔离'][index];item.querySelector('small').textContent=['注册与最近登录','查看公开发布','仅管理员可进入'][index]});
  document.querySelectorAll('.service-card').forEach(item=>item.hidden=true);
- document.querySelector('#loginHeading').textContent='安全健康管理员登录';
- document.querySelector('#loginDescription').textContent='进入独立管理后台，查看用户健康记录汇总';
+ document.querySelector('#loginHeading').textContent='花屿星管理员登录';
+ document.querySelector('#loginDescription').textContent='查看账号登录概况和社区公开发布';
  document.querySelector('#adminEntry').textContent='返回普通用户登录 →';
- document.querySelector('#adminEntry').href='/account/';
+ document.querySelector('#adminEntry').href=location.pathname.startsWith('/account-service/')?'/account-service/account/':'/account/';
  document.querySelector('.demo-box').textContent='请输入管理员账号和密码';
 }
 function showToast(message) { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2600); }
@@ -29,7 +33,16 @@ function showDashboard(user) {
   document.querySelector('#displayPhone').textContent = user.phone;
   loginView.hidden = true; dashboardView.hidden = false;
 }
-function returnToHealthSite() { const target = new URLSearchParams(location.search).get('returnTo'); if (target && target.startsWith('/') && !target.startsWith('//') && (adminMode?target.startsWith('/admin'):!target.startsWith('/admin'))) { setTimeout(() => location.href = target, 500); return true; } if(adminMode){setTimeout(()=>location.href='/admin/',500);return true} return false; }
+function returnToHealthSite() {
+  const target=loginParams.get('returnTo');
+  if(adminMode){
+    const destination=target&&/^\/(?:account-service\/)?admin\/(?:[?#]|$)/.test(target)?target:'/admin/?workspace='+encodeURIComponent(adminWorkspace);
+    const prefix=location.pathname.startsWith('/account-service/')&&!destination.startsWith('/account-service/')?'/account-service':'';
+    setTimeout(()=>location.href=prefix+destination,500);return true;
+  }
+  if(target&&target.startsWith('/')&&!target.startsWith('//')&&!target.startsWith('/admin')){setTimeout(()=>location.href=target,500);return true}
+  return false;
+}
 async function request(url, options) {
   const response = await fetch(url, options), data = await response.json();
   if (!response.ok) throw new Error(data.message || '请求失败，请稍后重试');

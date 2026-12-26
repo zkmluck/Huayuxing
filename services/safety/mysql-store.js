@@ -33,7 +33,10 @@ function loadMysqlConfig(){
 function createMysqlPersistence(config,{pool:injectedPool}={}){
  const pool=injectedPool||require('mysql2/promise').createPool(config);
  const ready=(async()=>{
-  await pool.query("CREATE TABLE IF NOT EXISTS users (id VARCHAR(128) PRIMARY KEY, account VARCHAR(128) NOT NULL UNIQUE, name VARCHAR(128) NOT NULL, role VARCHAR(64) NOT NULL, phone VARCHAR(64), salt VARCHAR(128) NOT NULL, password_hash VARCHAR(256) NOT NULL, created_at VARCHAR(40)) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+  await pool.query("CREATE TABLE IF NOT EXISTS users (id VARCHAR(128) PRIMARY KEY, account VARCHAR(128) NOT NULL UNIQUE, name VARCHAR(128) NOT NULL, role VARCHAR(64) NOT NULL, phone VARCHAR(64), salt VARCHAR(128) NOT NULL, password_hash VARCHAR(256) NOT NULL, created_at VARCHAR(40), login_count INT UNSIGNED NOT NULL DEFAULT 0, last_login_at VARCHAR(40)) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+  const [userColumns]=await pool.query('SHOW COLUMNS FROM users');
+  if(!userColumns.some(column=>column.Field==='login_count'))await pool.query('ALTER TABLE users ADD COLUMN login_count INT UNSIGNED NOT NULL DEFAULT 0');
+  if(!userColumns.some(column=>column.Field==='last_login_at'))await pool.query('ALTER TABLE users ADD COLUMN last_login_at VARCHAR(40)');
   await pool.query("CREATE TABLE IF NOT EXISTS health_records (user_id VARCHAR(128) PRIMARY KEY, revision INT UNSIGNED NOT NULL, data_json JSON NOT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
   await pool.query("CREATE TABLE IF NOT EXISTS consult_threads (user_id VARCHAR(128) PRIMARY KEY, messages_json JSON NOT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
   await pool.query("CREATE TABLE IF NOT EXISTS dream_records (user_id VARCHAR(128) NOT NULL, record_key VARCHAR(64) NOT NULL, revision INT UNSIGNED NOT NULL, data_json JSON NOT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, PRIMARY KEY(user_id,record_key)) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
@@ -55,8 +58,9 @@ function createMysqlPersistence(config,{pool:injectedPool}={}){
  };
  const afterReady=async()=>{await ready};
  const users={
-  async read(){await afterReady();const [rows]=await pool.execute('SELECT id,account,name,role,phone,salt,password_hash AS passwordHash,created_at AS createdAt FROM users');return rows},
-  async insertIfAbsent(user){await afterReady();const [result]=await pool.execute('INSERT IGNORE INTO users (id,account,name,role,phone,salt,password_hash,created_at) VALUES (?,?,?,?,?,?,?,?)',[String(user.id),user.account,user.name,user.role,user.phone||null,user.salt,user.passwordHash,user.createdAt||null]);return result.affectedRows===1}
+  async read(){await afterReady();const [rows]=await pool.execute('SELECT id,account,name,role,phone,salt,password_hash AS passwordHash,created_at AS createdAt,login_count AS loginCount,last_login_at AS lastLoginAt FROM users');return rows},
+  async insertIfAbsent(user){await afterReady();const [result]=await pool.execute('INSERT IGNORE INTO users (id,account,name,role,phone,salt,password_hash,created_at,login_count,last_login_at) VALUES (?,?,?,?,?,?,?,?,?,?)',[String(user.id),user.account,user.name,user.role,user.phone||null,user.salt,user.passwordHash,user.createdAt||null,Number(user.loginCount)||0,user.lastLoginAt||null]);return result.affectedRows===1},
+  async recordLogin(id,at){await afterReady();const [result]=await pool.execute('UPDATE users SET login_count=login_count+1,last_login_at=? WHERE id=?',[at,String(id)]);return result.affectedRows===1}
  };
  const health={
   async read(id){await afterReady();const [rows]=await pool.execute('SELECT revision,data_json FROM health_records WHERE user_id=?',[String(id)]);return rows.length?{revision:rows[0].revision,data:validateData(parsed(rows[0].data_json))}:emptyRecord()},
