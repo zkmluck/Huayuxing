@@ -1,0 +1,42 @@
+/* Shared by the Vue workspaces and the embedded health workspace. */
+.weather-card-ui.weather-card-ui{
+ display:flex!important;align-items:center!important;gap:14px!important;
+ box-sizing:border-box!important;min-height:0!important;padding:9px 17px!important;
+ border:1px solid var(--weather-line,#dfe9e1)!important;border-radius:12px!important;
+ background:var(--weather-surface,rgba(255,255,255,.75))!important;box-shadow:none!important;
+ font-family:'Microsoft YaHei',sans-serif!important;letter-spacing:normal!important;
+ transition:none!important;transform:none!important;
+}
+.app[data-workspace] .weather-card-ui{
+ --weather-line:var(--workspace-line);--weather-surface:rgba(255,255,255,.75);
+ --weather-ink:var(--workspace-ink);--weather-muted:var(--workspace-muted);
+ --weather-accent:var(--workspace-accent);--weather-soft:var(--workspace-soft);
+}
+.app[data-workspace='psychology'] .weather-card-ui{--weather-surface:rgba(64,82,107,.94)}
+.weather-card-ui.weather-card-ui :is(.weather-art,.header-weather-icon){
+ display:grid!important;place-items:center!important;flex:0 0 46px!important;
+ width:46px!important;height:46px!important;border-radius:14px!important;
+ background:var(--weather-soft,#e7f1e9)!important;color:var(--weather-accent,#608b78)!important;
+}
+.weather-card-ui.weather-card-ui :is(.weather-art,.header-weather-icon) svg{width:29px!important;height:29px!important;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.weather-card-ui.weather-card-ui :is(.weather-detail,.header-weather-copy){min-width:0!important;flex:1!important}
+.weather-card-ui.weather-card-ui :is(.weather-head,.header-weather-top){display:flex!important;align-items:baseline!important;gap:10px!important;white-space:nowrap!important;color:var(--weather-muted,#869d92)!important;font-size:10px!important;line-height:1.5!important;font-weight:400!important}
+.weather-card-ui.weather-card-ui .weather-head label{font-size:inherit!important;font-weight:400!important}
+.weather-card-ui.weather-card-ui select{max-width:95px!important;padding:1px 15px 1px 3px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:var(--weather-ink,#355b50)!important;font:700 11px/1.5 'Microsoft YaHei',sans-serif!important;appearance:auto!important;cursor:pointer}
+.weather-card-ui.weather-card-ui :is(.weather-head button,.header-weather-location){min-height:24px!important;margin-left:auto!important;padding:2px 5px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--weather-accent,#608b78)!important;font:400 10px/1.5 'Microsoft YaHei',sans-serif!important;cursor:pointer}
+.weather-card-ui.weather-card-ui button:disabled,.weather-card-ui.weather-card-ui select:disabled{opacity:.55!important;cursor:wait!important}
+.weather-card-ui.weather-card-ui :is(.weather-main,.header-weather-main){display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:3px 9px!important;margin-top:1px!important;white-space:normal!important;overflow:visible!important;line-height:1.5!important}
+.weather-card-ui.weather-card-ui :is(.weather-main,.header-weather-main)>strong{flex:0 0 auto!important;font-size:25px!important;font-weight:600!important;line-height:1.1!important;letter-spacing:0!important;color:var(--weather-ink,#355b50)!important}
+.weather-card-ui.weather-card-ui :is(#weatherCondition,.header-weather-main>b){font-size:12px!important;font-weight:700!important;color:var(--weather-ink,#355b50)!important}
+.weather-card-ui.weather-card-ui :is(#weatherForecast,.header-weather-main>span){display:block!important;flex:1 0 100%!important;font-size:10px!important;font-weight:400!important;white-space:normal!important;overflow:visible!important;color:var(--weather-muted,#869d92)!important;line-height:1.5!important}
+.weather-card-ui.weather-card-ui :is(.weather-detail,.header-weather-copy)>p{margin:2px 0 0!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;font-size:11px!important;line-height:1.6!important;color:var(--weather-muted,#869d92)!important}
+.weather-card-ui.weather-card-ui.is-loading{opacity:.72!important}
+.weather-card-ui.weather-card-ui.is-loading :is(.weather-art,.weather-main){opacity:1!important}
+@media(max-width:760px){
+ .weather-card-ui.weather-card-ui{padding:9px 12px!important;gap:10px!important}
+ .weather-card-ui.weather-card-ui :is(.weather-head,.header-weather-top){gap:9px!important;font-size:11px!important}
+ .weather-card-ui.weather-card-ui :is(.weather-art,.header-weather-icon){width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:15px!important}
+ .weather-card-ui.weather-card-ui :is(.weather-art,.header-weather-icon) svg{width:31px!important;height:31px!important}
+ .weather-card-ui.weather-card-ui :is(.weather-main,.header-weather-main)>strong{font-size:26px!important}
+ .weather-card-ui.weather-card-ui :is(.weather-detail,.header-weather-copy)>p{font-size:10px!important}
+}

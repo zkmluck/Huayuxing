@@ -22,13 +22,13 @@
     if (code <= 67 || code >= 80 && code <= 82) return ['有雨', 'rain'];
     return ['天气变化', 'cloud'];
   }
+  const cloud='<path d="M14 30h21a7 7 0 0 0 .6-14 10 10 0 0 0-19.1 2A6 6 0 0 0 14 30Z"/>';
+  const rain=cloud+'<path d="m18 35-2 4m10-4-2 4m10-4-2 4"/>';
+  const cloudy=cloud+'<path d="M11 36h10m7 0h8"/>';
   const icons = {
-    sun: '<circle cx="24" cy="24" r="9"/><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5"/>',
-    cloud: '<path d="M15 35H36a8 8 0 0 0 .4-16 13 13 0 0 0-24.5 3A7 7 0 0 0 15 35Z"/>',
-    fog: '<path d="M12 18c2-7 11-11 18-7 3 2 5 4 6 8M8 27h32M4 34h32M12 41h26"/>',
-    rain: '<path d="M15 30H36a8 8 0 0 0 .4-16 13 13 0 0 0-24.5 3A7 7 0 0 0 15 30ZM17 35l-3 7M27 35l-3 7M37 35l-3 7"/>',
-    snow: '<path d="M15 28H36a8 8 0 0 0 .4-16 13 13 0 0 0-24.5 3A7 7 0 0 0 15 28ZM16 37h2m10 0h2m10 0h2"/>',
-    storm: '<path d="M15 29H36a8 8 0 0 0 .4-16 13 13 0 0 0-24.5 3A7 7 0 0 0 15 29ZM25 31l-5 9h6l-3 6"/>'
+    sun:'<circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M37.4 10.6l-4.2 4.2M14.8 33.2l-4.2 4.2"/>',
+    cloud:cloudy,fog:cloudy,rain,storm:rain,
+    snow:'<path d="M14 28h21a7 7 0 0 0 .6-14 10 10 0 0 0-19.1 2A6 6 0 0 0 14 28Z"/><path d="M18 35v7m-3.5-3.5h7M29 35v7m-3.5-3.5h7"/>'
   };
   function advice(temp, rain) {
     let clothing = temp < 5 ? '穿厚外套，注意保暖' : temp < 15 ? '建议穿外套或毛衣' : temp < 24 ? '薄外套或长袖更合适' : temp < 30 ? '适合轻薄透气衣物' : '穿轻薄衣物，注意防暑';
@@ -45,6 +45,7 @@
   }
   async function loadWeather(lat, lon, label) {
     const currentRequest = ++requestNumber;
+    select.disabled = true; find('weatherLocate').disabled = true; find('weatherLocate').textContent = '获取天气…';
     find('weatherCard').classList.add('is-loading'); find('weatherTemp').textContent = '--°'; find('weatherForecast').textContent = '正在更新天气数据…'; find('weatherTip').textContent = '';
     find('weatherCondition').textContent = '正在获取' + label + '天气…';
     const url = '/api/weather?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon);
@@ -64,8 +65,10 @@
       find('weatherTip').textContent = (data.stale ? '天气暂未更新，显示最近缓存 · ' : '') + advice(now.temperature_2m, rain) + (data.forecastOnly ? ' · 预报来源：MET Norway' : '');
       find('weatherCard').classList.remove('is-loading');
     } catch (error) { if (currentRequest === requestNumber) unavailable(error.message || '请稍后重试'); }
+    finally { if(currentRequest === requestNumber) { select.disabled = false; find('weatherLocate').disabled = false; find('weatherLocate').textContent = '定位'; } }
   }
   select.addEventListener('change', () => {
+    if (!select.value) { find('weatherLocate').click(); return; }
     selected = select.value;
     try { localStorage.setItem('weather-city', selected); } catch {}
     const [lat, lon, name] = cities[selected];
@@ -83,7 +86,7 @@
       let result;
       try { result = await position({enableHighAccuracy:false, timeout:8000, maximumAge:600000}); }
       catch (error) { if (error.code === 1) throw error; result = await position({enableHighAccuracy:true, timeout:7000, maximumAge:600000}); }
-      select.selectedIndex = -1;
+      select.value = '';
       button.textContent = '获取天气…';
       await loadWeather(result.coords.latitude, result.coords.longitude, '当前位置');
     } catch (error) {

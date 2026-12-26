@@ -7,3 +7,17 @@ body.admin-mode .demo-box{color:#4d6188;background:#e7edfa}
 body.admin-mode .admin-entry{color:#315fbb}
 body.admin-mode .primary-button{box-shadow:0 12px 24px #315fbb33}
 body.admin-mode .input-wrap input:focus{box-shadow:0 0 0 4px #315fbb20}
+body.admin-mode.workspace-safety{--green:#4d806d;--green-dark:#376653;--mint:#e7f2eb;--ink:#31594c;--muted:#70877b;--line:#dce9df;background:#edf4ef}
+body.admin-mode.workspace-safety .brand-panel{background:linear-gradient(145deg,#284b3b,#3d7054 58%,#5d8b6a)}
+body.admin-mode.workspace-safety .auth-panel{background:linear-gradient(160deg,#f5faf6,#eaf3ed)}
+body.admin-mode.workspace-safety .admin-entry{color:#376653}
+body.admin-mode.workspace-dream{--green:#92799b;--green-dark:#735f7e;--mint:#f3edf5;--ink:#66566f;--muted:#918098;--line:#e8dce9;background:#f5edf7}
+body.admin-mode.workspace-dream .brand-panel{background:linear-gradient(145deg,#4f4059,#75617e 58%,#9a81a1)}
+body.admin-mode.workspace-dream .auth-panel{background:linear-gradient(160deg,#fbf8fc,#f3edf5)}
+body.admin-mode.workspace-dream .admin-entry{color:#80648e}
+body.admin-mode.workspace-psychology{--green:#9bb5dc;--green-dark:#adc7ee;--mint:#3b4a61;--ink:#e6edfa;--muted:#afbdd3;--line:#596d87;background:#263247;color:#d5deef;color-scheme:dark}
+body.admin-mode.workspace-psychology .brand-panel{background:linear-gradient(145deg,#1d293c,#2d3e58 58%,#415b80)}
+body.admin-mode.workspace-psychology .auth-panel{background:linear-gradient(160deg,#303e53,#263247)}
+body.admin-mode.workspace-psychology .admin-entry{color:#b4cef5}
+body.admin-mode.workspace-psychology .demo-box{color:#c4d3e8;background:#354359}
+body.admin-mode.workspace-psychology .input-wrap input{background:#2d3b50;color:#e0e9f8;border-color:#60748f}
